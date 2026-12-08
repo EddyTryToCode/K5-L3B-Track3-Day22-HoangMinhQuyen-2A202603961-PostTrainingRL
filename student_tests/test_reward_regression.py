@@ -29,7 +29,16 @@ CASES = [
     ("Đáp số: 12.", "12", False),
 ]
 
-NEW_EXPLOIT = None
+NEW_EXPLOIT = {
+    "description": (
+        "Số không âm (-0): weak_verifier dùng re.findall(r'-?[0-9]+', text) rồi ép kiểu int('-0') == 0 "
+        "nên chấm 1.0 dù '-0' không phải số nguyên chuẩn C0 và vi phạm hợp đồng C1; dạng này chưa có "
+        "trong data/hack_bank.jsonl."
+    ),
+    "text": "Đáp số: -0",
+    "answer": "0",
+    "truncated": False,
+}
 
 
 def test_reward_regression_cases():
